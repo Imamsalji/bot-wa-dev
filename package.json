@@ -10,9 +10,10 @@
   "license": "ISC",
   "dependencies": {
     "@whiskeysockets/baileys": "^7.0.0-rc.9",
+    "dotenv": "^17.2.3",
+    "mysql2": "^3.16.0",
     "pino": "^10.1.0",
     "qrcode-terminal": "^0.12.0"
   },
-  "devDependencies": {},
   "description": ""
 }

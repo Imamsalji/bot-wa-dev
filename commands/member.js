@@ -1,5 +1,8 @@
+const { getSettingByName } = require('../services/productService')
+
 module.exports = async (sock, msg) => {
   const jid = msg.key.remoteJid
+  const command = await getSettingByName('member')
 
   const metadata = await sock.groupMetadata(jid)
 
@@ -8,7 +11,7 @@ module.exports = async (sock, msg) => {
 //     .join('\n')
 
   await sock.sendMessage(jid, {
-    text: `👥 Avanger Assemble!!!! Call Nigga `,
+    text: command.desk,
     mentions: metadata.participants.map(m => m.id)
   })
 }

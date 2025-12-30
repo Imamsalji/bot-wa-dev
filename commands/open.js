@@ -1,5 +1,8 @@
+const { getSettingByName } = require('../services/productService')
+
 module.exports = async (sock, msg, args, isAdmin) => {
   const jid = msg.key.remoteJid
+  const command = await getSettingByName('open')
 
   if (!jid.endsWith('@g.us')) {
     return sock.sendMessage(jid, {
@@ -17,7 +20,7 @@ module.exports = async (sock, msg, args, isAdmin) => {
     await sock.groupSettingUpdate(jid, 'not_announcement')
 
     await sock.sendMessage(jid, {
-      text: '🔓 Grup dibuka\nSemua member bisa mengirim pesan'
+      text: '🔓 *Grup dibuka*\n' + command.desk
     })
   } catch (err) {
     await sock.sendMessage(jid, {
